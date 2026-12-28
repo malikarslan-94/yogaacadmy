@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <style>
+    .c{transform-box:fill-box;transform-origin:center}
+    .h1{animation:halo 6s ease-in-out infinite}
+    .h2{animation:halo 6s ease-in-out -3s infinite}
+    .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+    .glow{animation:glow 2.4s ease-in-out infinite}
+    .tw{animation:tw 4s ease-in-out infinite}
+    .tw:nth-child(2n){animation-delay:-2s;animation-duration:5.5s}
+    @keyframes halo{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.35}}
+    @keyframes flick{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.92,1.08) skewX(3deg)}100%{transform:scale(1.04,.94) skewX(-3deg)}}
+    @keyframes glow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.4}}
+    @keyframes tw{0%,100%{opacity:1}50%{opacity:.2}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs><g id="p"><path d="M-16 0C-16-22 16-22 16 0Z"/><circle cy="-27" r="8"/></g></defs>
+  <rect width="480" height="600" fill="#2F5D50"/>
+  <g fill="#F3E6CC"><circle class="tw" cx="60" cy="60" r="2"/><circle class="tw" cx="420" cy="80" r="2.2"/><circle class="tw" cx="110" cy="250" r="1.5"/><circle class="tw" cx="400" cy="300" r="1.8"/><circle class="tw" cx="30" cy="180" r="1.4"/><circle class="tw" cx="452" cy="200" r="1.5"/><circle class="tw" cx="160" cy="40" r="1.6"/><circle class="tw" cx="350" cy="30" r="1.3"/></g>
+  <g fill="none" stroke-width="1.5"><circle class="c h1" cx="240" cy="196" r="98" stroke="#4A7D6D"/><circle class="c h2" cx="240" cy="196" r="128" stroke="#3E6F61"/></g>
+  <circle cx="240" cy="196" r="72" fill="#F3E6CC"/>
+  <g fill="#E6D3AE"><circle cx="214" cy="180" r="12"/><circle cx="262" cy="214" r="9"/><circle cx="252" cy="166" r="5"/><circle cx="222" cy="222" r="6"/></g>
+  <path d="M0 388C140 374 340 374 480 388V600H0Z" fill="#24493F"/>
+  <g fill="#4A7D6D">
+    <use href="#p" x="118.6" y="443.5"/><use href="#p" x="193.6" y="427.2"/><use href="#p" x="286.4" y="427.2"/><use href="#p" x="361.4" y="443.5"/>
+  </g>
+  <ellipse class="c glow" cx="240" cy="470" rx="44" ry="13" fill="none" stroke="#A94F2D" stroke-width="1.5"/>
+  <path class="flame" d="M240 440c11 11 13 20 7 30h-14c-6-10-4-19 7-30z" fill="#D4A04A"/>
+  <g fill="#5E8F7E">
+    <use href="#p" x="90" y="470"/><use href="#p" x="390" y="470"/>
+    <use href="#p" x="118.6" y="496.5"/><use href="#p" x="193.6" y="512.8"/><use href="#p" x="286.4" y="512.8"/><use href="#p" x="361.4" y="496.5"/>
+  </g>
+</svg>

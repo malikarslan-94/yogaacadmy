@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <style>
+    .silk{transform-origin:240px 36px;animation:sway 6s ease-in-out infinite}
+    .shadow{transform-box:fill-box;transform-origin:center;animation:shadow 6s ease-in-out infinite}
+    @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+    @keyframes shadow{0%,100%{transform:translateX(-10px) scaleX(.94)}50%{transform:translateX(10px) scaleX(1.04)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="480" height="600" fill="#F5F0E6"/>
+  <circle cx="240" cy="300" r="176" fill="#E9EEE4"/>
+  <ellipse class="shadow" cx="240" cy="528" rx="120" ry="12" fill="#D7E0D0"/>
+  <circle cx="240" cy="36" r="10" fill="none" stroke="#24493F" stroke-width="3"/>
+  <g class="silk">
+    <path d="M234 46L176 330C184 412 296 412 304 330L246 46Z" fill="#A94F2D"/>
+    <path d="M240 64L212 330C218 372 262 372 268 330Z" fill="#934225"/>
+    <circle cx="240" cy="304" r="20" fill="#2F5D50"/>
+    <path d="M206 344C206 322 274 322 274 344Z" fill="#2F5D50"/>
+    <path d="M176 330C184 412 296 412 304 330C278 356 202 356 176 330Z" fill="#A94F2D"/>
+  </g>
+</svg>

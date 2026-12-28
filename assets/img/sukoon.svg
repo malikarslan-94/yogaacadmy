@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <style>
+    .c{transform-box:fill-box;transform-origin:center}
+    .sun{animation:breathe 9s ease-in-out infinite}
+    .r1{animation:ring 9s ease-in-out infinite}
+    .r2{animation:ring 9s ease-in-out -3s infinite}
+    .r3{animation:ring 9s ease-in-out -6s infinite}
+    .wl{animation:drift 7s ease-in-out infinite alternate}
+    .wl2{animation:drift 9s ease-in-out -3s infinite alternate-reverse}
+    .glint{animation:glint 3.2s ease-in-out infinite}
+    @keyframes breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+    @keyframes ring{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.45}}
+    @keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+    @keyframes glint{0%,100%{opacity:1}50%{opacity:.35}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="480" height="600" fill="#E9EEE4"/>
+  <g fill="none" stroke="#BCCBB6" stroke-width="1.5"><circle class="c r1" cx="240" cy="262" r="122"/><circle class="c r2" cx="240" cy="262" r="164"/><circle class="c r3" cx="240" cy="262" r="206"/></g>
+  <circle class="c sun" cx="240" cy="262" r="86" fill="#D4A04A"/>
+  <path d="M0 418C70 394 130 404 200 390C290 372 380 398 480 384V600H0Z" fill="#D7E0D0"/>
+  <rect y="452" width="480" height="148" fill="#BCCBB6"/>
+  <path class="glint" d="M196 476h88M212 492h56M226 508h28" stroke="#D4A04A" stroke-width="3" stroke-linecap="round"/>
+  <path class="wl" d="M40 530h96M320 522h112M150 558h80" stroke="#E9EEE4" stroke-width="2" stroke-linecap="round"/>
+  <path class="wl2" d="M282 576h130M60 588h60" stroke="#E9EEE4" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(240 432)">
+    <g fill="#2F5D50">
+      <circle cy="-162" r="21"/>
+      <path d="M0-138C-18-138-32-130-36-112L-42-50C-44-38-36-30-24-30H24C36-30 44-38 42-50L36-112C32-130 18-138 0-138Z"/>
+      <path d="M-90-20C-90-38-40-44 0-44C40-44 90-38 90-20C90-6 50 0 0 0C-50 0-90-6-90-20Z"/>
+    </g>
+    <path d="M-30-118Q-54-78-70-26M30-118Q54-78 70-26" fill="none" stroke="#2F5D50" stroke-width="15" stroke-linecap="round"/>
+  </g>
+  <rect x="138" y="432" width="204" height="6" rx="3" fill="#24493F"/>
+</svg>

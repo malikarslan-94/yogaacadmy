@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <style>
+    .sun{animation:rise 8s ease-in-out infinite alternate}
+    .cl1{animation:cloud 40s linear infinite}
+    .cl2{animation:cloud 55s linear -20s infinite}
+    .flock{animation:fly 24s linear infinite}
+    .b{transform-box:fill-box;transform-origin:center;animation:flap .6s ease-in-out infinite alternate}
+    .b2{animation-delay:-.3s}
+    .trail{animation:walk 3s linear infinite}
+    @keyframes rise{from{transform:translateY(10px)}to{transform:translateY(-12px)}}
+    @keyframes cloud{from{transform:translateX(-200px)}to{transform:translateX(560px)}}
+    @keyframes fly{from{transform:translateX(-160px)}to{transform:translateX(520px)}}
+    @keyframes flap{to{transform:scaleY(-.4)}}
+    @keyframes walk{to{stroke-dashoffset:-24}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="480" height="600" fill="#E9EEE4"/>
+  <circle class="sun" cx="318" cy="236" r="58" fill="#D4A04A"/>
+  <g fill="#F5F0E6">
+    <rect class="cl1" x="0" y="120" width="120" height="22" rx="11"/>
+    <rect class="cl2" x="0" y="176" width="86" height="16" rx="8"/>
+  </g>
+  <g class="flock" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round">
+    <path class="b" d="M110 150q8-8 16 0q8-8 16 0"/>
+    <path class="b b2" d="M164 118q6-6 12 0q6-6 12 0"/>
+  </g>
+  <path d="M0 352L64 300L118 330L206 214L268 288L322 252L394 316L480 268V600H0Z" fill="#BCCBB6"/>
+  <path d="M206 214L186 240L198 236L208 248L218 238L229 244Z" fill="#F5F0E6"/>
+  <path d="M0 430L86 356L156 404L252 318L334 392L412 344L480 384V600H0Z" fill="#5E8F7E"/>
+  <path d="M252 318L236 338L246 335L254 344L262 336L270 340Z" fill="#D7E0D0"/>
+  <path d="M0 498C84 470 160 482 240 462C324 442 404 468 480 454V600H0Z" fill="#2F5D50"/>
+  <path d="M60 488l14-40 14 40zM84 484l11-30 11 30zM392 464l13-36 13 36zM414 462l10-28 10 28z" fill="#24493F"/>
+  <path class="trail" d="M232 600C206 566 286 548 258 522C240 505 276 490 292 478" fill="none" stroke="#D4A04A" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+</svg>

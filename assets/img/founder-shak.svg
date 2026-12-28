@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <style>
+    .c{transform-box:fill-box;transform-origin:center}
+    .sun{animation:breathe 9s ease-in-out infinite}
+    .r1{animation:ring 9s ease-in-out infinite}
+    .r2{animation:ring 9s ease-in-out -3s infinite}
+    .r3{animation:ring 9s ease-in-out -6s infinite}
+    .tw{animation:tw 4s ease-in-out infinite}
+    .tw:nth-child(2n){animation-delay:-2s;animation-duration:5.4s}
+    .tw:nth-child(3n){animation-delay:-1s;animation-duration:3.2s}
+    .w{transform-origin:372px 482px;animation:wave 4.5s ease-out infinite}
+    .w2{animation-delay:-1.5s}
+    .w3{animation-delay:-3s}
+    .glow{animation:tw 3s ease-in-out infinite}
+    .pt{transform-box:fill-box;transform-origin:center;animation:float 6s ease-in-out infinite}
+    .pt:nth-child(2n){animation-delay:-3s;animation-duration:7.5s}
+    @keyframes breathe{0%,100%{transform:scale(.95)}50%{transform:scale(1.04)}}
+    @keyframes ring{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.35}}
+    @keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+    @keyframes wave{0%{transform:scale(.55);opacity:0}25%{opacity:1}100%{transform:scale(1.3);opacity:0}}
+    @keyframes float{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-14px);opacity:.35}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs>
+    <mask id="moon"><rect width="480" height="600" fill="#fff"/><circle cx="352" cy="102" r="23" fill="#000"/></mask>
+  </defs>
+
+  <!-- dusk sky, stars and a crescent moon -->
+  <rect width="480" height="600" fill="#2F5D50"/>
+  <g fill="#F3E6CC">
+    <circle class="tw" cx="112" cy="128" r="2.2"/><circle class="tw" cx="168" cy="74" r="1.6"/><circle class="tw" cx="262" cy="58" r="2"/>
+    <circle class="tw" cx="410" cy="176" r="1.6"/><circle class="tw" cx="70" cy="214" r="1.8"/><circle class="tw" cx="300" cy="120" r="1.4"/>
+    <circle class="tw" cx="214" cy="118" r="1.2"/><circle class="tw" cx="430" cy="250" r="1.4"/>
+  </g>
+  <circle cx="340" cy="112" r="27" fill="#E8C98A" mask="url(#moon)"/>
+
+  <!-- the sun and its sound rings -->
+  <g fill="none" stroke="#4A7D6D" stroke-width="1.5">
+    <circle class="c r1" cx="240" cy="272" r="122"/><circle class="c r2" cx="240" cy="272" r="162"/><circle class="c r3" cx="240" cy="272" r="202"/>
+  </g>
+  <circle class="c sun" cx="240" cy="272" r="88" fill="#D4A04A"/>
+
+  <!-- hills and ground -->
+  <path d="M0 424L64 392L118 412L184 366L244 408L306 374L372 402L430 380L480 398V600H0Z" fill="#3B6E5F"/>
+  <path d="M0 452C90 440 170 446 240 444C320 442 400 438 480 446V600H0Z" fill="#24493F"/>
+  <path d="M60 520h90M300 552h120M150 576h70" stroke="#2F5D50" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Shak, seated in meditation -->
+  <rect x="132" y="450" width="216" height="8" rx="4" fill="#A94F2D"/>
+  <g transform="translate(240 452)">
+    <g fill="#14302A">
+      <circle cy="-162" r="21"/>
+      <path d="M0-138C-18-138-32-130-36-112L-42-50C-44-38-36-30-24-30H24C36-30 44-38 42-50L36-112C32-130 18-138 0-138Z"/>
+      <path d="M-90-20C-90-38-40-44 0-44C40-44 90-38 90-20C90-6 50 0 0 0C-50 0-90-6-90-20Z"/>
+    </g>
+    <path d="M-30-118Q-54-78-70-26M30-118Q54-78 70-26" fill="none" stroke="#14302A" stroke-width="15" stroke-linecap="round"/>
+    <g class="glow" fill="#E8C98A"><circle cx="-72" cy="-24" r="5"/><circle cx="72" cy="-24" r="5"/></g>
+  </g>
+
+  <!-- singing bowl on its cushion, with sound rising -->
+  <rect x="332" y="498" width="80" height="14" rx="7" fill="#A94F2D"/>
+  <path d="M336 476C336 506 408 506 408 476Z" fill="#D4A04A"/>
+  <ellipse cx="372" cy="476" rx="36" ry="6" fill="#E8C98A"/>
+  <path d="M418 512l30-34" stroke="#F3E6CC" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="450" cy="476" r="7" fill="#F3E6CC"/>
+  <g fill="none" stroke="#E8C98A" stroke-width="2" stroke-linecap="round">
+    <path class="w" d="M348 466a24 24 0 0 1 48 0"/><path class="w w2" d="M348 466a24 24 0 0 1 48 0"/><path class="w w3" d="M348 466a24 24 0 0 1 48 0"/>
+  </g>
+
+  <g fill="#E8C98A"><circle class="pt" cx="96" cy="330" r="3"/><circle class="pt" cx="392" cy="318" r="2.5"/><circle class="pt" cx="150" cy="250" r="2"/><circle class="pt" cx="330" cy="236" r="2.5"/></g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <style>
+    .lamp{transform-origin:240px 128px;animation:sway 5s ease-in-out infinite}
+    .c{transform-box:fill-box;transform-origin:center}
+    .g1{animation:glow 4s ease-in-out infinite}
+    .g2{animation:glow 4s ease-in-out -2s infinite}
+    .pl{transform-origin:60px 518px;animation:leaf 6s ease-in-out infinite}
+    .pr{transform-origin:420px 518px;animation:leaf 6s ease-in-out -3s infinite}
+    .dots{animation:dash 30s linear infinite}
+    @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+    @keyframes glow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.3}}
+    @keyframes leaf{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+    @keyframes dash{to{stroke-dashoffset:-260}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="480" height="600" fill="#F5F0E6"/>
+  <path d="M56 600V262C56 166 146 96 240 58C334 96 424 166 424 262V600Z" fill="#E9EEE4"/>
+  <path class="dots" d="M80 600V272C80 188 160 126 240 92C320 126 400 188 400 272V600" fill="none" stroke="#BCCBB6" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 13"/>
+  <path d="M104 600V290C104 214 168 160 240 128C312 160 376 214 376 290V600Z" fill="#D7E0D0"/>
+  <path d="M162 600V336C162 288 198 252 240 232C282 252 318 288 318 336V600Z" fill="#2F5D50"/>
+  <g class="lamp">
+    <g fill="none" stroke="#5E8F7E" stroke-width="1.2"><circle class="c g1" cx="240" cy="300" r="32"/><circle class="c g2" cx="240" cy="300" r="52"/></g>
+    <path d="M240 128V276" stroke="#D4A04A" stroke-width="1.5"/>
+    <path d="M226 276h28l-4 9h-20z" fill="#D4A04A"/>
+    <circle cx="240" cy="300" r="15" fill="#D4A04A"/>
+  </g>
+  <rect y="548" width="480" height="52" fill="#BCCBB6"/>
+  <rect x="132" y="532" width="216" height="16" fill="#A5B89F"/>
+  <g class="pl"><g fill="#5E8F7E"><ellipse cx="52" cy="498" rx="8" ry="22" transform="rotate(-20 52 498)"/><ellipse cx="68" cy="498" rx="8" ry="22" transform="rotate(18 68 498)"/><ellipse cx="60" cy="492" rx="7" ry="24"/></g></g>
+  <path d="M40 548h40l-5-30H45z" fill="#2F5D50"/>
+  <g class="pr"><g fill="#5E8F7E"><ellipse cx="412" cy="498" rx="8" ry="22" transform="rotate(-20 412 498)"/><ellipse cx="428" cy="498" rx="8" ry="22" transform="rotate(18 428 498)"/><ellipse cx="420" cy="492" rx="7" ry="24"/></g></g>
+  <path d="M400 548h40l-5-30h-30z" fill="#2F5D50"/>
+</svg>

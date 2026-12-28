@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <style>
+    .rays{animation:spin 90s linear infinite}
+    .rays2{animation:spin 140s linear infinite reverse}
+    .c{transform-box:fill-box;transform-origin:center}
+    .core{animation:pulse 6s ease-in-out infinite}
+    .tw{animation:tw 4s ease-in-out infinite}
+    .tw:nth-child(2n){animation-delay:-2s;animation-duration:5s}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+    @keyframes tw{0%,100%{opacity:1}50%{opacity:.2}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs><path id="rl" d="M0-124V-204"/><path id="rs" d="M0-124V-166"/></defs>
+  <rect width="480" height="600" fill="#2F5D50"/>
+  <g fill="#F3E6CC"><circle class="tw" cx="58" cy="70" r="2"/><circle class="tw" cx="410" cy="96" r="2.4"/><circle class="tw" cx="96" cy="190" r="1.6"/><circle class="tw" cx="430" cy="230" r="1.8"/><circle class="tw" cx="40" cy="330" r="2"/><circle class="tw" cx="380" cy="40" r="1.5"/><circle class="tw" cx="160" cy="50" r="1.4"/><circle class="tw" cx="446" cy="380" r="1.6"/><circle class="tw" cx="24" cy="450" r="1.4"/></g>
+  <g transform="translate(240 280)">
+    <g class="rays" fill="none" stroke="#D4A04A" stroke-width="2.5" stroke-linecap="round">
+      <use href="#rl"/><use href="#rl" transform="rotate(20)"/><use href="#rl" transform="rotate(40)"/><use href="#rl" transform="rotate(60)"/>
+      <use href="#rl" transform="rotate(80)"/><use href="#rl" transform="rotate(100)"/><use href="#rl" transform="rotate(120)"/><use href="#rl" transform="rotate(140)"/>
+      <use href="#rl" transform="rotate(160)"/><use href="#rl" transform="rotate(180)"/><use href="#rl" transform="rotate(200)"/><use href="#rl" transform="rotate(220)"/>
+      <use href="#rl" transform="rotate(240)"/><use href="#rl" transform="rotate(260)"/><use href="#rl" transform="rotate(280)"/><use href="#rl" transform="rotate(300)"/>
+      <use href="#rl" transform="rotate(320)"/><use href="#rl" transform="rotate(340)"/>
+    </g>
+    <g class="rays2" fill="none" stroke="#B98632" stroke-width="2.5" stroke-linecap="round">
+      <use href="#rs" transform="rotate(10)"/><use href="#rs" transform="rotate(30)"/><use href="#rs" transform="rotate(50)"/><use href="#rs" transform="rotate(70)"/>
+      <use href="#rs" transform="rotate(90)"/><use href="#rs" transform="rotate(110)"/><use href="#rs" transform="rotate(130)"/><use href="#rs" transform="rotate(150)"/>
+      <use href="#rs" transform="rotate(170)"/><use href="#rs" transform="rotate(190)"/><use href="#rs" transform="rotate(210)"/><use href="#rs" transform="rotate(230)"/>
+      <use href="#rs" transform="rotate(250)"/><use href="#rs" transform="rotate(270)"/><use href="#rs" transform="rotate(290)"/><use href="#rs" transform="rotate(310)"/>
+      <use href="#rs" transform="rotate(330)"/><use href="#rs" transform="rotate(350)"/>
+    </g>
+    <g class="c core">
+      <circle r="104" fill="#D4A04A"/>
+      <g fill="none" stroke="#24493F" stroke-width="1.6"><circle r="80"/><circle r="52"/></g>
+      <g fill="#24493F">
+        <circle cy="-66" r="4"/><circle cx="33" cy="-57.2" r="4"/><circle cx="57.2" cy="-33" r="4"/><circle cx="66" r="4"/>
+        <circle cx="57.2" cy="33" r="4"/><circle cx="33" cy="57.2" r="4"/><circle cy="66" r="4"/><circle cx="-33" cy="57.2" r="4"/>
+        <circle cx="-57.2" cy="33" r="4"/><circle cx="-66" r="4"/><circle cx="-57.2" cy="-33" r="4"/><circle cx="-33" cy="-57.2" r="4"/>
+        <circle r="14"/>
+      </g>
+    </g>
+  </g>
+  <path d="M0 506C120 494 360 494 480 506V600H0Z" fill="#24493F"/>
+  <g transform="translate(240 532) scale(.3)" fill="#4A7D6D">
+    <circle cy="-162" r="21"/>
+    <path d="M0-138C-18-138-32-130-36-112L-42-50C-44-38-36-30-24-30H24C36-30 44-38 42-50L36-112C32-130 18-138 0-138Z"/>
+    <path d="M-90-20C-90-38-40-44 0-44C40-44 90-38 90-20C90-6 50 0 0 0C-50 0-90-6-90-20Z"/>
+    <path d="M-30-118Q-54-78-70-26M30-118Q54-78 70-26" fill="none" stroke="#4A7D6D" stroke-width="15" stroke-linecap="round"/>
+  </g>
+</svg>

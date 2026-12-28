@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <style>
+    .emblem{transform-origin:240px 275px;animation:turn 48s linear infinite}
+    .c{transform-box:fill-box;transform-origin:center}
+    .halo{animation:halo 7s ease-in-out infinite}
+    @keyframes turn{to{transform:rotate(360deg)}}
+    @keyframes halo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:.3}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs>
+    <clipPath id="a"><circle cx="196" cy="250" r="104"/></clipPath>
+    <clipPath id="b"><circle cx="284" cy="250" r="104"/></clipPath>
+    <g id="p">
+      <circle cy="-162" r="21"/>
+      <path d="M0-138C-18-138-32-130-36-112L-42-50C-44-38-36-30-24-30H24C36-30 44-38 42-50L36-112C32-130 18-138 0-138Z"/>
+      <path d="M-90-20C-90-38-40-44 0-44C40-44 90-38 90-20C90-6 50 0 0 0C-50 0-90-6-90-20Z"/>
+    </g>
+  </defs>
+  <rect width="480" height="600" fill="#A94F2D"/>
+  <circle class="c halo" cx="240" cy="275" r="190" fill="none" stroke="#BF6A47" stroke-width="1.5"/>
+  <g class="emblem">
+    <g fill="#D4A04A">
+      <g clip-path="url(#a)"><circle cx="284" cy="250" r="104"/><circle cx="240" cy="326" r="104"/></g>
+      <g clip-path="url(#b)"><circle cx="240" cy="326" r="104"/></g>
+    </g>
+    <g clip-path="url(#a)"><g clip-path="url(#b)"><circle cx="240" cy="326" r="104" fill="#24493F"/></g></g>
+    <g fill="none" stroke="#F3E6CC" stroke-width="2.5"><circle cx="196" cy="250" r="104"/><circle cx="284" cy="250" r="104"/><circle cx="240" cy="326" r="104"/></g>
+  </g>
+  <rect y="522" width="480" height="78" fill="#934225"/>
+  <g fill="#24493F">
+    <use href="#p" transform="translate(150 522) scale(.3)"/>
+    <use href="#p" transform="translate(240 522) scale(.3)"/>
+    <use href="#p" transform="translate(330 522) scale(.3)"/>
+  </g>
+</svg>
