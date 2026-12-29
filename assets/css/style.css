@@ -1503,3 +1503,6 @@ a[href^="tel:"] { white-space: nowrap; }
 @media (max-width: 1359px) { .nav__links { gap: 14px; } .nav__links a { font-size: .7rem; letter-spacing: .05em; } }
 .mmenu.is-open .mmenu__nav li:nth-child(7) { transition-delay: .45s; }
 .mmenu.is-open .mmenu__nav li:nth-child(8) { transition-delay: .5s; }
+
+/* Home: two services side by side, while the other two are hidden */
+@media (min-width: 1001px) { .svc-row--pair { grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); } .svc-row--pair .svc { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(24px, 2.6vw, 36px); } .svc-row--pair .arch { grid-row: 1 / -1; } .svc-row--pair .svc h3 { grid-row: 2; margin-top: 0; } .svc-row--pair .svc p { grid-row: 3; } .svc-row--pair .svc .wcard__cta { grid-row: 4; margin-top: 0; align-self: start; } }
