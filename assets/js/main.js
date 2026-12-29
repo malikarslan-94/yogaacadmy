@@ -15,7 +15,7 @@
     sukoon: {
       label: 'SUKOON · Yoga & Meditation',
       items: ['Hatha Flow', 'Ashtanga Yoga', 'Power Yoga', 'Aerial Yoga', 'Hatha Vinyasa', 'Yin Yoga', 'Yoga Nidra',
-        'Meditation Classes', 'Drop-in class', '10-class pass', 'Monthly unlimited', 'Online monthly']
+        'Meditation Classes', 'Private yoga', 'Drop-in class', '10-class pass', 'Monthly unlimited', 'Online monthly']
     },
     shams: {
       label: 'SHAMS · Energy & Healing',
@@ -25,7 +25,7 @@
     },
     mehfil: {
       label: 'MEHFIL · Community Experiences',
-      items: ['Sound Circle', 'Full Moon Circle', 'Community Yoga in the Park', 'Sunrise Yoga & Hike (Margalla Hills)',
+      items: ['Sound Circle', 'Full Moon Circle', 'New Moon Meditation', 'Community Yoga in the Park', 'Sunrise Yoga & Hike (Margalla Hills)',
         'Yoga in the Park (F-9 Park)', 'International Day of Yoga celebration', 'Seasonal festivals & workshops',
         'NGO / foundation partnership', 'Sponsor a seat', 'Sponsor a scholarship', 'Corporate giving (CSR community day)',
         'Volunteering']
@@ -36,7 +36,7 @@
     },
     safar: {
       label: 'SAFAR-E-DAROON · Retreats',
-      items: ['2 days / 1 night, shared room', '2 days / 1 night, private room', '3 days / 2 nights, shared room',
+      items: ['One-day retreat', '2 days / 1 night, shared room', '2 days / 1 night, private room', '3 days / 2 nights, shared room',
         '3 days / 2 nights, private room', '5 days / 4 nights, shared room', '5 days / 4 nights, private room',
         'Nepal, 7 days', 'Sri Lanka, 7 days', 'Thailand, 7 days', 'Bali, 7 days']
     },
@@ -724,6 +724,30 @@
     } catch (e) { /* time zone data unavailable */ }
   }
 
+  /* Singing bowl: a few slightly detuned partials that beat against each other and fade */
+  var AC = window.AudioContext || window.webkitAudioContext, ac = null;
+  function bowlTone() {
+    if (!AC) return;
+    try {
+      ac = ac || new AC();
+      if (ac.state === 'suspended') ac.resume();
+      var t = ac.currentTime + 0.02, out = ac.createGain();
+      out.gain.value = 0.5;
+      out.connect(ac.destination);
+      [[1, 0.3, 8], [1.006, 0.24, 8], [2.72, 0.16, 5.5], [2.735, 0.11, 5], [5.18, 0.06, 3], [8.3, 0.025, 1.4]].forEach(function (h) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = 174 * h[0];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(h[1], t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + h[2]);
+        o.connect(g);
+        g.connect(out);
+        o.start(t);
+        o.stop(t + h[2] + 0.1);
+      });
+    } catch (e) { /* no sound available: the rings still show */ }
+  }
+
   /* Next true full moon after a moment (Meeus, Astronomical Algorithms, main terms; good to a few minutes) */
   function nextFullMoon(after) {
     var r = Math.PI / 180;
@@ -989,6 +1013,9 @@
       lines.push('Participants: ' + (val('people') || '1'));
       if (val('date')) lines.push('Preferred date / batch: ' + val('date'));
       if (val('message')) lines.push('Message: ' + val('message'));
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'whatsapp_click', { link_text: 'Registration form', page_path: window.location.pathname });
+      }
       window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
       okBox.hidden = false;
     });
@@ -1073,7 +1100,7 @@
     var fmNow = $('[data-fm-now]', fm), fmNext = $('[data-fm-next]', fm), fmCount = $('[data-fm-count]', fm), fmLive = $('[data-fm-live]', fm);
     var fmClock = function () {
       var t = Date.now(), over = t > fmEnd;
-      fmNow.hidden = over;
+      if (fmNow) fmNow.hidden = over;
       fmNext.hidden = !over;
       if (over) {
         fm.removeAttribute('aria-labelledby');
@@ -1174,32 +1201,12 @@
       drawPause();
     }
 
-    /* Singing bowl: a few slightly detuned partials that beat against each other and fade */
-    var AC = window.AudioContext || window.webkitAudioContext, ac = null;
     var strike = function () {
       if (!fmStill) { ring(0, 1.25); ring(260, 1.1); ring(560, 0.95); }
       fm.classList.remove('is-struck');
       void fm.offsetWidth;
       if (!fmStill) fm.classList.add('is-struck');
-      if (!AC) return;
-      try {
-        ac = ac || new AC();
-        if (ac.state === 'suspended') ac.resume();
-        var t = ac.currentTime + 0.02, out = ac.createGain();
-        out.gain.value = 0.5;
-        out.connect(ac.destination);
-        [[1, 0.3, 8], [1.006, 0.24, 8], [2.72, 0.16, 5.5], [2.735, 0.11, 5], [5.18, 0.06, 3], [8.3, 0.025, 1.4]].forEach(function (h) {
-          var o = ac.createOscillator(), g = ac.createGain();
-          o.frequency.value = 174 * h[0];
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(h[1], t + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + h[2]);
-          o.connect(g);
-          g.connect(out);
-          o.start(t);
-          o.stop(t + h[2] + 0.1);
-        });
-      } catch (e) { /* no sound available: the rings still show */ }
+      bowlTone();
     };
     $('[data-fm-play]', fm).addEventListener('click', strike);
     $('.fm-bowl', fm).addEventListener('click', strike);
@@ -1277,6 +1284,245 @@
       });
     });
     box.addEventListener('click', function (e) { if (e.target.tagName !== 'IMG') box.close(); });
+  }
+
+  /* =====================================================================
+     Topic pages. Each block runs only where its markup is present.
+     ===================================================================== */
+
+  /* Header menu groups: hover and keyboard focus are handled in CSS, the arrow is for touch */
+  $$('.has-sub').forEach(function (li) {
+    var b = $('.sub-btn', li);
+    var set = function (open) { li.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open)); };
+    b.addEventListener('click', function () { li.classList.remove('is-shut'); set(!li.classList.contains('is-open')); });
+    li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); li.classList.add('is-shut'); b.focus(); } });
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) { set(false); li.classList.remove('is-shut'); } });
+    d.addEventListener('click', function (e) { if (!li.contains(e.target)) set(false); });
+  });
+
+  /* Event data for Google is added only until the event ends, so it never goes out of date */
+  $$('script[data-event-ld]').forEach(function (s) {
+    if (Date.now() > Date.parse(s.getAttribute('data-event-ld'))) return;
+    var ld = d.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = s.textContent;
+    d.head.appendChild(ld);
+  });
+
+  function waLink(lines) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n')); }
+  function picked(form, name) { var i = $('input[name="' + name + '"]:checked', form); return i ? i.value : ''; }
+
+  /* Retreat planner: valley, month, length and room build a price and a WhatsApp message */
+  var plan = $('[data-planner]');
+  if (plan) {
+    var SEASON = ['Usually snowbound or closed. Ask us about another month or valley.', 'Possible, with colder or wetter days. We check the road and the forecast with you first.', 'One of the best months for this valley.'];
+    var updatePlan = function () {
+      var v = $('input[name="valley"]:checked', plan), m = $('input[name="month"]:checked', plan), l = $('input[name="length"]:checked', plan);
+      var states = v.getAttribute('data-season'), room = picked(plan, 'room');
+      $$('input[name="month"]', plan).forEach(function (i, n) {
+        i.parentNode.setAttribute('data-state', states.charAt(n));
+        i.setAttribute('aria-label', i.value + ', ' + ['usually snowbound', 'possible', 'best season'][states.charAt(n)]);
+      });
+      var people = Math.max(1, parseInt($('input[name="people"]', plan).value, 10) || 1);
+      var price = l.getAttribute('data-' + room);
+      $('[data-plan-img]', plan).src = v.getAttribute('data-img');
+      $('[data-plan-name]', plan).textContent = v.value;
+      $('[data-plan-line]', plan).textContent = l.value + ' in ' + m.value + ', ' + room + ' room';
+      $('[data-plan-price]', plan).textContent = 'PKR ' + price;
+      $('[data-plan-season]', plan).textContent = SEASON[states.charAt(Number(m.getAttribute('data-n')))];
+      $('[data-plan-wa]', plan).href = waLink(['Assalamualaikum! I would like to ask about a retreat.', '', 'Valley: ' + v.value, 'Month: ' + m.value,
+        'Length: ' + l.value, 'Room: ' + room, 'People: ' + people, 'Listed price on the website: PKR ' + price, '', 'My name: ']);
+    };
+    plan.addEventListener('input', updatePlan);
+    updatePlan();
+  }
+
+  /* Moon dial: drag through one lunar month */
+  function litPath(age) {
+    var c = Math.cos(2 * Math.PI * age / 29.530588853), wax = age < 14.765294;
+    return 'M0 -62A62 62 0 0 ' + (wax ? 1 : 0) + ' 0 62A' + (62 * Math.abs(c)).toFixed(2) + ' 62 0 0 ' + (wax ? (c > 0 ? 0 : 1) : (c > 0 ? 1 : 0)) + ' 0 -62Z';
+  }
+  var dial = $('[data-dial]');
+  if (dial) {
+    var LUNE = 29.530588853;
+    var dialIn = $('input', dial), dialNotes = $$('[data-phase]', dial);
+    var NAMES = [[1, 'New moon'], [6.4, 'Waxing crescent'], [8.4, 'First quarter'], [13.7, 'Waxing gibbous'], [15.8, 'Full moon'], [21.1, 'Waning gibbous'], [23.1, 'Last quarter'], [28.5, 'Waning crescent'], [99, 'New moon']];
+    var toFull = (nextFullMoon(Date.now()) - Date.now()) / 864e5;
+    var today = ((LUNE / 2 - toFull) % LUNE + LUNE) % LUNE;
+    var drawDial = function () {
+      var a = Number(dialIn.value), name = '';
+      for (var i = 0; i < NAMES.length; i++) if (a < NAMES[i][0]) { name = NAMES[i][1]; break; }
+      var lit = Math.round((1 - Math.cos(2 * Math.PI * a / LUNE)) * 10) * 5; // average cycle, so rounded to the nearest 5%
+      $('.d1', dial).setAttribute('d', litPath(a));
+      $('[data-dial-name]', dial).textContent = name;
+      $('[data-dial-lit]', dial).textContent = 'About ' + lit + '% lit' + (Math.abs(a - today) < 0.3 ? ', close to tonight’s moon' : '');
+      dialIn.setAttribute('aria-valuetext', name + ', ' + lit + '% lit');
+      dialIn.parentNode.style.setProperty('--p', (a / Number(dialIn.max) * 100) + '%');
+      var stage = name === 'New moon' ? 'new' : name === 'Full moon' ? 'full' : a < LUNE / 2 ? 'waxing' : 'waning';
+      dialNotes.forEach(function (n) { n.hidden = n.getAttribute('data-phase') !== stage; });
+    };
+    dialIn.addEventListener('input', drawDial);
+    $('[data-dial-today]', dial).addEventListener('click', function () { dialIn.value = today.toFixed(1); drawDial(); });
+    dialIn.value = today.toFixed(1);
+    drawDial();
+  }
+
+  /* Moon calendar: mark the next dates and save any of them to a phone calendar */
+  $$('[data-moons]').forEach(function (list) {
+    var kind = list.getAttribute('data-moons'), found = false;
+    $$('li', list).forEach(function (li) {
+      var at = Date.parse($('time', li).getAttribute('datetime'));
+      if (at < Date.now()) li.classList.add('is-past');
+      else if (!found) { found = true; li.classList.add('is-next'); }
+      $('button', li).addEventListener('click', function () {
+        var stamp = function (ms) { return new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, ''); };
+        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pakistan Yoga Academy//Moon dates//EN', 'BEGIN:VEVENT',
+          'UID:' + kind + '-' + stamp(at) + '@pakistanyogaacademy.com', 'DTSTAMP:' + stamp(Date.now()), 'DTSTART:' + stamp(at), 'DTEND:' + stamp(at + 36e5),
+          'SUMMARY:' + (kind === 'full' ? 'Full moon' : 'New moon'), 'DESCRIPTION:The moment of the ' + kind + ' moon. For our circles see https://pakistanyogaacademy.com/full-moon-events.html',
+          'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        var a = d.createElement('a');
+        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+        a.download = kind + '-moon-' + new Date(at + 5 * 36e5).toISOString().slice(0, 10) + '.ics';
+        body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      });
+    });
+  });
+
+  /* Countdown ring shared by the sitting timer and the desk break */
+  function ringTimer(box, opts) {
+    var btn = $('[data-timer-toggle]', box), count = $('[data-timer-count]', box), cue = $('[data-timer-cue]', box), prog = $('.prog', box);
+    var idle = cue.textContent, tick = null, end = 0, total = 0, lock = null;
+    var label = function (t) { btn.firstChild.nodeValue = t + ' '; };
+    var clock = function (s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    var reset = function () { total = opts.length(); count.textContent = clock(total); prog.style.strokeDashoffset = '1'; };
+    var stop = function (done) {
+      clearInterval(tick);
+      tick = null;
+      box.classList.remove('is-running');
+      if (lock) { lock.release().catch(function () {}); lock = null; }
+      reset();
+      if (done) prog.style.strokeDashoffset = '0';
+      cue.textContent = done ? opts.done : idle;
+      label(done ? 'Again' : 'Start');
+      if (opts.onStop) opts.onStop();
+    };
+    var step = function () {
+      var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      count.textContent = clock(left);
+      prog.style.strokeDashoffset = (left / total).toFixed(4);
+      opts.onTick(total - left, cue);
+      if (left === 0) { bowlTone(); if (opts.closing) setTimeout(bowlTone, 2600); stop(true); }
+    };
+    btn.addEventListener('click', function () {
+      if (tick) { stop(false); return; }
+      total = opts.length();
+      end = Date.now() + total * 1000;
+      box.classList.add('is-running');
+      label('Stop');
+      bowlTone();
+      step();
+      tick = setInterval(step, 250);
+      /* keep the phone screen on while sitting, where the browser allows it */
+      if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { if (tick) lock = w; else w.release(); }).catch(function () {});
+    });
+    box.addEventListener('change', function () { if (tick) stop(false); else reset(); });
+    reset();
+  }
+  var sit = $('[data-sit]');
+  if (sit) ringTimer(sit, {
+    length: function () { return Number(picked(sit, 'minutes')) * 60; },
+    closing: true,
+    done: 'Let the sound fade before you move.',
+    onTick: function (t, cue) {
+      var s = t < 20 ? 'Settle. Let the bowl fade.' : 'Notice the breath. When you wander, come back.';
+      if (cue.textContent !== s) cue.textContent = s;
+    }
+  });
+  var desk = $('[data-desk]');
+  if (desk) {
+    var moves = $$('.moves li', desk);
+    ringTimer(desk, {
+      length: function () { return moves.length * 30; },
+      done: 'Done. Back to work, a little lighter.',
+      onTick: function (t, cue) {
+        var n = Math.min(moves.length - 1, Math.floor(t / 30));
+        moves.forEach(function (m, i) { m.classList.toggle('is-on', i === n); });
+        var name = $('b', moves[n]).textContent;
+        if (cue.textContent !== name) cue.textContent = name;
+      },
+      onStop: function () { moves.forEach(function (m) { m.classList.remove('is-on'); }); }
+    });
+  }
+
+  /* Message builder: choices become a WhatsApp message the visitor can read before sending */
+  var builder = $('[data-builder]');
+  if (builder) {
+    var updateMsg = function () {
+      var lines = [builder.getAttribute('data-builder'), ''];
+      $$('fieldset', builder).forEach(function (fs) {
+        var vals = $$('input:checked', fs).map(function (i) { return i.value; });
+        if (vals.length) lines.push(fs.getAttribute('data-label') + ': ' + vals.join(', '));
+      });
+      lines.push('', 'My name: ');
+      $('[data-builder-text]', builder).textContent = lines.join('\n');
+      $('[data-builder-wa]', builder).href = waLink(lines);
+    };
+    builder.addEventListener('change', updateMsg);
+    updateMsg();
+  }
+
+  /* Sunrise in Islamabad (33.74 N, 73.09 E) through the year, good to about a minute */
+  function sunriseMinutes(day) {
+    var g = 2 * Math.PI / 365 * (day - 1 + 0.02), r = Math.PI / 180;
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(33.74 * r) * Math.cos(dec)) - Math.tan(33.74 * r) * Math.tan(dec)) / r;
+    return 720 - 4 * (73.09 + ha) - eq + 300;
+  }
+  var sr = $('[data-sunrise]');
+  if (sr) {
+    var srIn = $('input', sr), srSun = $('[data-sr-sun]', sr);
+    var srX = function (day) { return 100 + (day - 1) / 364 * 1000; };
+    var srY = function (min) { return 60 + (min - 295) / 145 * 230; };
+    var pts = [];
+    for (var sd = 1; sd <= 365; sd += 4) pts.push(srX(sd).toFixed(1) + ' ' + srY(sunriseMinutes(sd)).toFixed(1));
+    $('[data-sr-hill]', sr).setAttribute('d', 'M0 ' + srY(sunriseMinutes(1)).toFixed(1) + 'L' + pts.join('L') + 'H1200V360H0Z');
+    /* start from the coming Saturday, in Pakistan time */
+    var pkNow = new Date(Date.now() + 5 * 36e5);
+    var sat = Date.UTC(pkNow.getUTCFullYear(), pkNow.getUTCMonth(), pkNow.getUTCDate() + ((6 - pkNow.getUTCDay() + 7) % 7 || 7));
+    var drawSr = function () {
+      var when = new Date(sat + Number(srIn.value) * 7 * 864e5);
+      var day = Math.min(365, Math.round((when - Date.UTC(when.getUTCFullYear(), 0, 1)) / 864e5) + 1);
+      var min = Math.round(sunriseMinutes(day));
+      var date = when.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+      $('[data-sr-day]', sr).textContent = date;
+      $('[data-sr-time]', sr).firstChild.nodeValue = Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0') + ' ';
+      srSun.setAttribute('transform', 'translate(' + srX(day).toFixed(1) + ' ' + (srY(min) - 4).toFixed(1) + ')');
+      srIn.setAttribute('aria-valuetext', date + ', sunrise ' + Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0'));
+      srIn.parentNode.style.setProperty('--p', (srIn.value / srIn.max * 100) + '%');
+    };
+    srIn.addEventListener('input', drawSr);
+    drawSr();
+  }
+
+  /* Packing list: ticks are kept on the visitor's own device */
+  var pack = $('[data-pack]');
+  if (pack) {
+    var boxes = $$('input', pack), packOut = $('[data-pack-count]'), kept = [];
+    try { kept = JSON.parse(localStorage.getItem('pya-pack') || '[]'); } catch (e) { /* storage blocked */ }
+    var countPack = function () {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      packOut.textContent = n === boxes.length ? 'All packed. See you at sunrise.' : n + ' of ' + boxes.length + ' packed';
+    };
+    boxes.forEach(function (b) { b.checked = kept.indexOf(b.value) > -1; });
+    pack.addEventListener('change', function () {
+      try { localStorage.setItem('pya-pack', JSON.stringify(boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }))); } catch (e) { /* storage blocked */ }
+      countPack();
+    });
+    countPack();
   }
 
   /* Footer year */

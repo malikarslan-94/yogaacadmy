@@ -24,6 +24,24 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;family=Noto+Nastaliq+Urdu:wght@500&amp;display=swap">
 <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('pya-intro'))document.documentElement.classList.add('intro')}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/style.css">
+<!-- Google Analytics: visits and WhatsApp clicks (the contact form is counted in main.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HNCB52T49W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HNCB52T49W');
+
+  // WhatsApp click tracking
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="whatsapp:"]');
+    if (!link) return;
+    gtag('event', 'whatsapp_click', {
+      link_text: link.textContent.trim().slice(0, 100),
+      page_path: location.pathname
+    });
+  }, true);
+</script>
 </head>
 <body>
 <div class="curtain" aria-hidden="true">
@@ -43,8 +61,22 @@
     </a>
     <ul class="nav__links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="sessions.html">Sessions</a></li>
+      <li class="has-sub"><a href="sessions.html">Sessions</a><button class="sub-btn" type="button" aria-expanded="false" aria-label="More in Sessions"><svg viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <ul class="nav__sub">
+          <li><a href="sessions.html">Yoga classes</a></li>
+          <li><a href="meditation-breathwork.html">Meditation &amp; breathwork</a></li>
+          <li><a href="private-yoga.html">Private yoga</a></li>
+        </ul>
+      </li>
       <li><a href="healing.html">Healing</a></li>
+      <li class="has-sub"><a href="retreats.html">Retreats &amp; Outdoors</a><button class="sub-btn" type="button" aria-expanded="false" aria-label="More in Retreats &amp; Outdoors"><svg viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <ul class="nav__sub">
+          <li><a href="retreats.html">Retreats</a></li>
+          <li><a href="outdoor-yoga.html">Outdoor yoga &amp; hikes</a></li>
+          <li><a href="full-moon-events.html">Full moon events</a></li>
+        </ul>
+      </li>
+      <li><a href="corporate-yoga.html">Corporate</a></li>
       <li><a href="community.html" aria-current="page">Community</a></li>
       <li><a href="training.html">Training</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -65,11 +97,17 @@
   <nav class="wrap mmenu__nav" aria-label="Mobile">
     <ol>
       <li><a href="index.html"><span class="num">01</span>Home</a></li>
-      <li><a href="sessions.html"><span class="num">02</span>Sessions &amp; Retreats <span lang="ur">سکون</span></a></li>
+      <li><a href="sessions.html"><span class="num">02</span>Sessions <span lang="ur">سکون</span></a>
+        <ul class="mmenu__sub"><li><a href="meditation-breathwork.html">Meditation &amp; breathwork</a></li><li><a href="private-yoga.html">Private yoga</a></li></ul>
+      </li>
       <li><a href="healing.html"><span class="num">03</span>Healing <span lang="ur">شمس</span></a></li>
-      <li><a href="community.html" aria-current="page"><span class="num">04</span>Community <span lang="ur">محفل</span></a></li>
-      <li><a href="training.html"><span class="num">05</span>Teacher Training <span lang="ur">آنگن</span></a></li>
-      <li><a href="contact.html"><span class="num">06</span>Contact</a></li>
+      <li><a href="retreats.html"><span class="num">04</span>Retreats &amp; Outdoors <span lang="ur">سفرِ درون</span></a>
+        <ul class="mmenu__sub"><li><a href="outdoor-yoga.html">Outdoor yoga &amp; hikes</a></li><li><a href="full-moon-events.html">Full moon events</a></li></ul>
+      </li>
+      <li><a href="corporate-yoga.html"><span class="num">05</span>Corporate <span lang="ur">ہم آہنگ</span></a></li>
+      <li><a href="community.html" aria-current="page"><span class="num">06</span>Community <span lang="ur">محفل</span></a></li>
+      <li><a href="training.html"><span class="num">07</span>Teacher Training <span lang="ur">آنگن</span></a></li>
+      <li><a href="contact.html"><span class="num">08</span>Contact</a></li>
     </ol>
   </nav>
   <div class="wrap mmenu__foot">
@@ -152,6 +190,7 @@
             <a class="book" href="contact.html?for=mehfil&amp;choice=Full%20Moon%20Circle#register">Reserve your place <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
           </div>
           <p class="moon-card__fine">The date is calculated for Pakistan time. We confirm each circle on WhatsApp.</p>
+          <a class="book" href="full-moon-events.html">Full moon events and dates <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
         </div>
       </div>
     </div>
@@ -205,6 +244,7 @@
         <li data-reveal style="--d:.08s"><h3>Get the pin</h3><p>Receive the location pin on WhatsApp.</p></li>
         <li data-reveal style="--d:.16s"><h3>Come as you are</h3><p>Bring your mat, water and an open heart. Everyone is welcome; beginners too.</p></li>
       </ol>
+      <p class="cta-row"><a class="link" href="outdoor-yoga.html">Outdoor yoga, sunrise times and what to bring <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></p>
     </div>
   </section>
 
@@ -323,11 +363,22 @@
       <nav aria-label="Footer">
         <h4>Explore</h4>
         <ul>
-          <li><a href="sessions.html">Yoga classes &amp; retreats</a></li>
+          <li><a href="sessions.html">Yoga classes</a></li>
           <li><a href="healing.html">Reiki &amp; sound healing</a></li>
-          <li><a href="community.html">Community events</a></li>
+          <li><a href="retreats.html">Yoga retreats</a></li>
+          <li><a href="outdoor-yoga.html">Outdoor yoga &amp; hikes</a></li>
+          <li><a href="corporate-yoga.html">Corporate yoga</a></li>
           <li><a href="training.html">Yoga teacher training</a></li>
           <li><a href="contact.html">Contact &amp; Register</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Classes and events">
+        <h4>Classes &amp; events</h4>
+        <ul>
+          <li><a href="meditation-breathwork.html">Meditation &amp; breathwork</a></li>
+          <li><a href="private-yoga.html">Private yoga</a></li>
+          <li><a href="full-moon-events.html">Full moon events</a></li>
+          <li><a href="community.html">Community events</a></li>
         </ul>
       </nav>
       <div>
@@ -344,7 +395,10 @@
         <ul>
           <li><a href="tel:+923106747777">0310-6747777</a></li>
           <li><a href="https://wa.me/923106747777" target="_blank" rel="noopener">WhatsApp us</a></li>
-          <li>Instagram · Facebook · YouTube <br>(coming soon)</li>
+          <li><a href="https://www.instagram.com/pk.yoga.academy.retreats/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/pk.yoga.academy.retreats" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.youtube.com/@PakistanYogaAcademy" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@pk.yoga.academy.retreats" target="_blank" rel="noopener">TikTok</a></li>
         </ul>
       </div>
     </div>
